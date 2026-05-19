@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 eeg_preproc.py
-Automated EEG preprocessing pipeline for DMNELF simultaneous EEG-fMRI data.
+Automated EEG preprocessing pipeline for rtBPD simultaneous EEG-fMRI data.
 
 Usage:
-    python eeg_preproc.py --subject sub-dmnelf009 --task rest --run 01
+    python eeg_preproc.py --subject sub-rtbpd002 --task rest --run 01
     python eeg_preproc.py --all
-    python eeg_preproc.py --subject sub-dmnelf009
+    python eeg_preproc.py --subject sub-rtbpd002
     python eeg_preproc.py --all --overwrite
 
 Steps:
@@ -16,7 +16,7 @@ Steps:
     4. Annotate noisy edges (scanner ramp artifact)
     5. Bandpass filter (1-40 Hz)
     6. BCG correction using MNE create_ecg_epochs
-    7. Downsample to 250 Hz
+    7. Downsample to 250 Hz or 500 Hz (configurable)
     8. ICA (29 components, ICLabel + cardiac + EOG correlation)
     9. Interpolate bad channels
     10. Average reference
@@ -33,27 +33,24 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-# ── Paths ──────────────────────────────────────────────────────────────────
-EEG_RAW_ROOT = Path("/projects/swglab/data/DMNELF/rawdata_eeg")
-EEG_OUT_ROOT = Path("/projects/swglab/data/DMNELF/derivatives/eeg_preprocessed")
+# ── Import config from parent directory ────────────────────────────────────
+sys.path.insert(0, str(Path(__file__).parent.parent))
+try:
+    from config_rtbpd import (
+        EEG_RAW_ROOT, EEG_OUT_ROOT, SUBJECTS, RUN_MAP
+    )
+except ImportError:
+    print("ERROR: config_rtbpd.py not found in parent directory")
+    sys.exit(1)
 
-SUBJECTS_EEG = [
-    "sub-dmnelf001", "sub-dmnelf004", "sub-dmnelf005", "sub-dmnelf006",
-    "sub-dmnelf007", "sub-dmnelf008", "sub-dmnelf009", "sub-dmnelf010",
-    "sub-dmnelf011", "sub-dmnelf012", "sub-dmnelf013",
-    "sub-dmnelf1001", "sub-dmnelf1002", "sub-dmnelf1003",
-]
+# Convert to Path objects if needed
+EEG_RAW_ROOT = Path(EEG_RAW_ROOT) if not isinstance(EEG_RAW_ROOT, Path) else EEG_RAW_ROOT
+EEG_OUT_ROOT = Path(EEG_OUT_ROOT) if not isinstance(EEG_OUT_ROOT, Path) else EEG_OUT_ROOT
 
-TASKS = {
-    "rest":      ["01", "02"],
-    "shortrest": ["01"],
-    "feedback":  ["01", "02", "03", "04"],
-}
-
-MISSING_RUNS = {
-    "sub-dmnelf1002": [("rest", "02")],
-    "sub-dmnelf1003": [("feedback", "04")],
-}
+# ── Convert SUBJECTS list and RUN_MAP for this script ─────────────────────
+SUBJECTS_EEG = SUBJECTS  # Use rtBPD subjects from config
+TASKS = RUN_MAP  # Use rtBPD task mapping directly
+MISSING_RUNS = {}  # No missing runs defined for rtBPD yet
 
 # ── Preprocessing parameters ───────────────────────────────────────────────
 SFREQ_TARGET    = 250.0  # default, overridden by --sfreq argument
@@ -69,6 +66,20 @@ EDGE_THRESH     = 3.0
 
 
 # ═══════════════════════════════════════════════════════════════════════════
+# HELPER FUNCTIONS
+# ═══════════════════════════════════════════════════════════════════════════
+
+def discover_sessions(subject):
+    """Find all sessions available for a given subject in rawdata_eeg."""
+    subject_dir = EEG_RAW_ROOT / subject
+    if not subject_dir.exists():
+        return []
+    sessions = [d.name for d in subject_dir.iterdir() 
+                if d.is_dir() and d.name.startswith('ses-')]
+    return sorted(sessions)
+
+
+# ═══════════════════════════════════════════════════════════════════════════
 # PREPROCESSING FUNCTION
 # ═══════════════════════════════════════════════════════════════════════════
 
@@ -76,16 +87,46 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
     import mne
     mne.set_log_level('WARNING')
 
-    session  = "ses-dmnelf"
+    # Discover available sessions for this subject
+    sessions = discover_sessions(subject)
+    if not sessions:
+        print(f"  NO SESSIONS: {subject} has no sessions in {EEG_RAW_ROOT}")
+        return False
+    
+    # Try to find a session with the required EDF file
+    edf_file = None
+    session = None
+    for ses in sessions:
+        candidate = (EEG_RAW_ROOT / subject / ses / "eeg" / 
+                     f"{subject}_{ses}_task-{task}_run-{run}_desc-bvaAC1kHz_eeg.edf")
+        if candidate.exists():
+            edf_file = candidate
+            session = ses
+            break
+    
+    if session is None or edf_file is None:
+        # Try all sessions and pick first one with data for this subject-task-run
+        for ses in sessions:
+            eeg_dir = EEG_RAW_ROOT / subject / ses / "eeg"
+            if not eeg_dir.exists():
+                continue
+            # Check if any file matching this subject-task-run exists
+            matching = list(eeg_dir.glob(f"{subject}_{ses}_task-{task}_run-{run}*"))
+            if matching:
+                edf_file = matching[0]
+                session = ses
+                break
+    
+    if session is None:
+        print(f"  MISSING EDF: {subject} task-{task} run-{run} in any session")
+        return False
+
     eeg_dir  = EEG_RAW_ROOT / subject / session / "eeg"
     out_dir  = EEG_OUT_ROOT / subject / session / "eeg"
     qc_dir   = out_dir / "qc"
     out_dir.mkdir(parents=True, exist_ok=True)
     qc_dir.mkdir(parents=True, exist_ok=True)
 
-    edf_file   = eeg_dir / (subject + "_" + session
-                            + "_task-" + task + "_run-" + run
-                            + "_desc-bvaAC1kHz_eeg.edf")
     sfreq_tag  = str(int(sfreq_target)) + "Hz"
     
     output_fif = out_dir / (subject + "_" + session
@@ -144,7 +185,9 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
         except Exception as e:
             print("  R-peak detection failed: " + str(e))
 
-    # ── 3. Bad channel detection ───────────────────────────
+    # ── 3. Bad channel detection (conservative) ────────────
+    # Only mark channels with extreme deviations as bad
+    # Use HIGH threshold (4.0) to avoid over-interpolation and preserve rank
     eeg_data     = raw.get_data(picks='eeg')
     eeg_ch_names = [ch for ch in raw.ch_names if ch != ecg_ch_name]
 
@@ -157,13 +200,17 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
     hf_z     = (hf_power - hf_power.mean()) / (hf_power.std() + 1e-10)
     del raw_hf
 
+    # Conservative thresholds to avoid over-interpolation
+    BAD_CH_Z_CONSERVATIVE = 4.0  # Only very deviant channels
+    BAD_HF_Z_CONSERVATIVE = 3.5
+    
     auto_bads = list(set(
-        [eeg_ch_names[i] for i, z in enumerate(z_scores) if abs(z) > BAD_CH_Z] +
-        [eeg_ch_names[i] for i, z in enumerate(hf_z)     if z > BAD_HF_Z]
+        [eeg_ch_names[i] for i, z in enumerate(z_scores) if abs(z) > BAD_CH_Z_CONSERVATIVE] +
+        [eeg_ch_names[i] for i, z in enumerate(hf_z)     if z > BAD_HF_Z_CONSERVATIVE]
     ))
     if auto_bads:
         raw.info['bads'] = auto_bads
-        print("  Bad channels: " + str(auto_bads))
+        print("  Bad channels (conservative): " + str(auto_bads))
     else:
         print("  Bad channels: none")
 
@@ -222,18 +269,22 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
     if ecg_ch_name is not None and cardiac_events is not None:
         print("  BCG correction using NeuroKit2 R-peaks...")
         try:
+            # Get good EEG channels (excluding bad channels)
+            eeg_picks     = mne.pick_types(raw_filtered.info, eeg=True)
+            good_eeg_picks = np.array([p for p in eeg_picks if raw_filtered.info['ch_names'][p] not in raw_filtered.info['bads']])
+            
             # Build events array from our NeuroKit2 R-peaks
-            # Adjust R-peak indices to filtered data (same sfreq at this point)
             events_bcg = np.column_stack([
                 cardiac_events,
                 np.zeros(len(cardiac_events), dtype=int),
                 np.ones(len(cardiac_events),  dtype=int)
             ])
+            # Create epochs with only good EEG channels
             epochs_bcg = mne.Epochs(
                 raw_filtered, events_bcg, event_id=1,
                 tmin=BCG_TMIN, tmax=BCG_TMAX,
                 baseline=None, preload=True,
-                picks='eeg',
+                picks=good_eeg_picks,
                 reject_by_annotation=True,
                 verbose=False
             )
@@ -241,19 +292,18 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
             print("  BCG epochs: " + str(n_epochs))
             if n_epochs > 10:
                 bcg_template  = epochs_bcg.average()
-                template_data = bcg_template.get_data()  # (n_eeg, n_times)
+                template_data = bcg_template.get_data()  # (n_good_eeg, n_times)
                 n_tmpl        = template_data.shape[1]
-                eeg_picks     = mne.pick_types(raw_filtered.info, eeg=True)
-                raw_data      = raw_filtered.get_data(picks='eeg').copy()
+                raw_data      = raw_filtered.get_data(picks=good_eeg_picks).copy()
                 sfreq_f       = raw_filtered.info['sfreq']
                 n_applied     = 0
                 for r_samp in cardiac_events:
                     onset = r_samp + int(BCG_TMIN * sfreq_f)
                     end   = onset + n_tmpl
-                    if onset >= 0 and end <= raw_data.shape[1]:
+                    if onset >= 0 and end <= raw_filtered.n_times:
                         raw_data[:, onset:end] -= template_data
                         n_applied += 1
-                raw_filtered._data[eeg_picks, :] = raw_data
+                raw_filtered._data[good_eeg_picks, :] = raw_data
                 print("  BCG applied to " + str(n_applied) + " heartbeats")
             else:
                 print("  BCG skipped (too few clean epochs: " + str(n_epochs) + ")")
@@ -276,11 +326,27 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
     except Exception as e:
         print("  Montage failed: " + str(e))
 
-    # ── 10. ICA ───────────────────────────────────────────
+    # ── 10. INTERPOLATE BAD CHANNELS (before ICA) ────────
+    # This ensures ICA is fit on complete, clean data regardless of which channels are bad
+    # Do conservatively to preserve rank
+    n_bads_before = len(raw_filtered.info['bads'])
+    if raw_filtered.info['bads']:
+        raw_filtered.interpolate_bads(reset_bads=True, verbose=False)
+        print("  Bad channels interpolated: " + str(n_bads_before) + " channels")
+    
+    # Compute rank from EEG channels only (accounts for rank deficiency from filtering/interpolation)
+    eeg_picks = mne.pick_types(raw_filtered.info, eeg=True)
+    eeg_data = raw_filtered.get_data(picks=eeg_picks)
+    from numpy.linalg import matrix_rank
+    rank = matrix_rank(eeg_data, tol=1e-5)
+    n_eeg = len(eeg_picks)
+    print("  Data rank: " + str(rank) + "/" + str(n_eeg) + " EEG channels")
+
+    # ── 11. ICA (on complete data, rank-aware) ───────────
     from mne.preprocessing import ICA
     n_eeg        = len(mne.pick_types(raw_filtered.info, eeg=True))
-    n_components = min(N_ICA, n_eeg - 1)
-    print("  ICA (" + str(n_components) + " components)...")
+    n_components = min(N_ICA, rank - 1) if rank < n_eeg else min(N_ICA, n_eeg - 1)
+    print("  ICA (" + str(n_components) + " components from rank " + str(rank) + ")...")
 
     ica = ICA(
         n_components=n_components,
@@ -296,10 +362,17 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
 
     artifact_components = []
 
-    # ICLabel
+    # ICLabel — prepare data per ICLabel requirements (1-100Hz, CAR reference)
     try:
         from mne_icalabel import label_components
-        ic_labels = label_components(raw_filtered, ica, method='iclabel')
+        raw_iclabel = raw_filtered.copy()
+        # Ensure 1-100Hz filtering for ICLabel
+        raw_iclabel.filter(1.0, 100.0, picks='eeg', verbose=False)
+        # Set common average reference (ICLabel requirement)
+        raw_iclabel.set_eeg_reference('average', verbose=False)
+        with warnings.catch_warnings():
+            warnings.filterwarnings('ignore', message='.*not filtered between 1 and 100 Hz.*')
+            ic_labels = label_components(raw_iclabel, ica, method='iclabel')
         labels    = ic_labels['labels']
         artifact_components = [i for i, l in enumerate(labels) if l != 'brain']
         print("  ICLabel artifacts: " + str(artifact_components))
@@ -386,19 +459,16 @@ def preprocess_run(subject, task, run, overwrite=False, sfreq_target=250.0):
         raw_clean = raw_filtered
         print("  ICA: no components excluded")
 
-    # ── 11. Interpolate + reference ───────────────────────
-    if raw_clean.info['bads']:
-        raw_clean.interpolate_bads(reset_bads=True, verbose=False)
-        print("  Bad channels interpolated")
+    # ── 12. Average reference (after ICA, on complete data) ──
     raw_clean.set_eeg_reference('average', projection=False, verbose=False)
     print("  Average reference applied")
 
-    # ── 12. QC image — preproc ────────────────────────────
+    # ── 13. QC image — preproc ────────────────────────────
     print("  Saving preproc QC image...")
     _save_qc_preproc(raw_filtered, raw_clean,
                      qc_dir, subject, session, task, run, cardiac_freq)
 
-    # ── 13. Save FIF ──────────────────────────────────────
+    # ── 14. Save FIF ──────────────────────────────────────
     raw_clean.save(str(output_fif), overwrite=True, verbose=False)
     fsize = os.path.getsize(str(output_fif)) / 1e6
     print("  Saved: " + output_fif.name + "  (" + str(round(fsize, 1)) + "MB)")
@@ -556,7 +626,7 @@ def _save_qc_preproc(raw_before, raw_after,
     axes[4].set_xlabel("Time (s)")
 
     plt.tight_layout()
-    fname = qc_dir / (subject + "_ses-dmnelf_task-" + task
+    fname = qc_dir / (subject + "_" + session + "_task-" + task
                       + "_run-" + run + "_qc_preproc.png")
     fig.savefig(str(fname), dpi=100)
     plt.close()
@@ -569,7 +639,7 @@ def _save_qc_preproc(raw_before, raw_after,
 
 def main():
     import mne
-    parser = argparse.ArgumentParser(description="DMNELF EEG preprocessing")
+    parser = argparse.ArgumentParser(description="rtBPD EEG preprocessing")
     parser.add_argument("--subject",   type=str, default=None)
     parser.add_argument("--task",      type=str, default=None)
     parser.add_argument("--run",       type=str, default=None)
