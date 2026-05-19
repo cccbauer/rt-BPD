@@ -55,7 +55,7 @@ conda activate rtbpd_env
 
 ### 2. Deploy Preprocessing
 ```bash
-cd MNE/mne_eeg_preprocessing
+cd MNE/eeg_preprocessing
 python deploy_scripts/eeg_preproc_deploy_rtbpd.py
 ```
 
