@@ -67,7 +67,7 @@ Edit `config.py` to customize:
 
 ## Parallel Structure
 
-Works in parallel with `mne_eeg_preprocessing/`:
+Works in parallel with `eeg_preprocessing/`:
 - **EEG**: Raw→FIF files, ICA cleanup, 250/500 Hz variants
 - **fMRI**: Parcellation→Microstates→Features→Distinctiveness
 

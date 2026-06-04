@@ -13,7 +13,7 @@ echo "============================================================"
 echo ""
 echo "This creates ONE environment: '$CONDA_ENV'"
 echo "Used by both:"
-echo "  • mne_eeg_preprocessing/   (EEG → FIF files + QC)"
+echo "  • eeg_preprocessing/   (EEG → FIF files + QC)"
 echo "  • fmri_preprocessing/      (fMRI → Microstates + PDA)"
 echo ""
 
@@ -34,15 +34,15 @@ if conda env list | grep -q "^$CONDA_ENV "; then
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         echo "Removing existing environment..."
         conda env remove -n "$CONDA_ENV" -y
-        echo "Creating new environment from mne_eeg_preprocessing/environment.yml..."
-        conda env create -f mne_eeg_preprocessing/environment.yml -n "$CONDA_ENV"
+        echo "Creating new environment from eeg_preprocessing/environment.yml..."
+        conda env create -f eeg_preprocessing/environment.yml -n "$CONDA_ENV"
     else
         echo "Using existing environment. Verifying imports..."
     fi
 else
     echo ""
     echo "📦 Creating conda environment '$CONDA_ENV'..."
-    conda env create -f mne_eeg_preprocessing/environment.yml -n "$CONDA_ENV"
+    conda env create -f eeg_preprocessing/environment.yml -n "$CONDA_ENV"
 fi
 
 echo ""
@@ -82,7 +82,7 @@ PYTHON_TEST
 
 echo ""
 echo "✓ Testing utilities in EEG module..."
-(cd mne_eeg_preprocessing && python -c "
+(cd eeg_preprocessing && python -c "
 import sys
 sys.path.insert(0, '.')
 from utils import run_ssh, scp_to, scp_from
@@ -111,7 +111,7 @@ echo "Activate environment:"
 echo "  conda activate $CONDA_ENV"
 echo ""
 echo "Deploy EEG preprocessing:"
-echo "  cd mne_eeg_preprocessing"
+echo "  cd eeg_preprocessing"
 echo "  python deploy_scripts/eeg_preproc_deploy.py --subject sub-dmnelf013"
 echo ""
 echo "Deploy fMRI preprocessing:"

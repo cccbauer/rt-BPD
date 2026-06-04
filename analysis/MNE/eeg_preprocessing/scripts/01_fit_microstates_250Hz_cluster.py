@@ -9,15 +9,16 @@ import sys
 sys.stdout.reconfigure(line_buffering=True)
 import numpy as np
 import json
-import glob
 from pathlib import Path
 import mne
 from scipy.signal import argrelmax
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config_rtbpd import EEG_OUT_ROOT, MICROSTATE_BASE, SUBJECTS, RUN_MAP
+
 # ── Paths and constants ───────────────────────────────
-EEG_ROOT      = Path("/projects/swglab/data/DMNELF/derivatives/eeg_preprocessed")
-OUT_DIR       = Path("/projects/swglab/data/DMNELF/analysis/MNE/jupyter/microstate_pda_v3")
-SUBJECTS      = ['sub-dmnelf001', 'sub-dmnelf004', 'sub-dmnelf005', 'sub-dmnelf006', 'sub-dmnelf007', 'sub-dmnelf008', 'sub-dmnelf009', 'sub-dmnelf010', 'sub-dmnelf011', 'sub-dmnelf1001', 'sub-dmnelf1002', 'sub-dmnelf1003']
+EEG_ROOT      = Path(EEG_OUT_ROOT)
+OUT_DIR       = Path(MICROSTATE_BASE)
 SFREQ         = 250
 SFREQ_TAG     = "250Hz"
 N_MICROSTATES = 7
@@ -25,6 +26,7 @@ N_RESTARTS    = 20
 MAX_ITER      = 1000
 OUTLIER_SD    = 3.0
 EXCLUDE_CHS   = ["TP9", "TP10"]
+REST_RUNS     = RUN_MAP.get("rest", ["01", "02", "03", "04"])
 
 # ── Helpers ───────────────────────────────────────────
 def load_eeg(fif_path):
@@ -56,6 +58,29 @@ def normalize_map(m):
     n = np.linalg.norm(m)
     return m / n if n > 1e-10 else m
 
+def discover_sessions(subject):
+    subject_dir = EEG_ROOT / subject
+    if not subject_dir.exists():
+        return []
+    return sorted([
+        d.name for d in subject_dir.iterdir()
+        if d.is_dir() and d.name.startswith("ses-")
+    ])
+
+def find_rest_fif(subject, run):
+    sessions = discover_sessions(subject)
+    for ses in sessions:
+        eeg_dir = EEG_ROOT / subject / ses / "eeg"
+        fif_name = (
+            subject + "_" + ses + "_task-rest"
+            + "_run-" + run
+            + "_desc-preproc" + SFREQ_TAG + "_eeg.fif"
+        )
+        fif_path = eeg_dir / fif_name
+        if fif_path.exists():
+            return fif_path, ses
+    return None, None
+
 # ── Load all rest GFP peaks ───────────────────────────
 print("=" * 55)
 print("1. Loading rest EEG GFP peaks  (" + SFREQ_TAG + ")")
@@ -65,24 +90,24 @@ print("=" * 55)
 all_peaks = []
 n_loaded  = 0
 n_missing = 0
+reference_fif = None
 
 for subject in SUBJECTS:
-    for run in ["01", "02"]:
-        fname = (subject + "_ses-dmnelf_task-rest"
-                 + "_run-" + run
-                 + "_desc-preproc" + SFREQ_TAG + "_eeg.fif")
-        fif = (EEG_ROOT / subject / "ses-dmnelf" / "eeg" / fname)
-        if not fif.exists():
-            print("  MISSING: " + fname)
+    for run in REST_RUNS:
+        fif, ses = find_rest_fif(subject, run)
+        if fif is None:
+            print("  MISSING: " + subject + " task-rest run-" + run)
             n_missing += 1
             continue
-        print("  Loading: " + subject + "  run-" + run)
+        print("  Loading: " + subject + "  " + ses + "  run-" + run)
         eeg  = load_eeg(fif)
         gfp  = compute_gfp(eeg)
         pksi = get_gfp_peaks(gfp)
         maps = eeg[:, pksi].T
         maps = np.array([normalize_map(m) for m in maps])
         all_peaks.append(maps)
+        if reference_fif is None:
+            reference_fif = fif
         n_loaded += 1
         print("    ch=" + str(eeg.shape[0])
               + "  samples=" + str(eeg.shape[1])
@@ -200,15 +225,11 @@ print("=" * 55)
 print("5. Canonical network matching (Custo 2017)")
 print("=" * 55)
 
-# Get channel names from first available FIF
-fif_pattern = (str(EEG_ROOT) + "/sub-dmnelf001/ses-dmnelf/eeg/"
-               + "sub-dmnelf001_ses-dmnelf_task-rest_run-01"
-               + "_desc-preproc" + SFREQ_TAG + "_eeg.fif")
-fifs = glob.glob(fif_pattern)
-if not fifs:
+# Get channel names from first loaded FIF
+if reference_fif is None:
     print("  WARNING: could not find reference FIF for channel names")
 else:
-    raw_ref  = mne.io.read_raw_fif(fifs[0], preload=False,
+    raw_ref  = mne.io.read_raw_fif(str(reference_fif), preload=False,
                                     verbose=False)
     ch_names = [ch for ch in raw_ref.ch_names
                 if "ECG" not in ch.upper()
