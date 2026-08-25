@@ -1,0 +1,16 @@
+bids_id,record_id,nf1_bids_available,nf2_bids_available,PANAS_PosAffect_Baseline,PANAS_PosAffect_Post_treatment,PANAS_PosAffect_month1,PANAS_PosAffect_month3,PANAS_PosAffect_month6
+sub-rtbpd002,mbNF02,1,1,29,43,36,45,35
+sub-rtbpd003,mbNF03,1,1,25,25,28,26,22
+sub-rtbpd009,mbNF09,1,1,34,30,27,27,27
+sub-rtbpd010,mbNF10,1,1,32,22,22,28,21
+sub-rtbpd011,mbNF11,1,1,23,28,NA,29,NA
+sub-rtbpd015,mbNF15,1,1,31,25,32,24,30
+sub-rtbpd018,mbNF18,1,1,24,32,33,33,NA
+sub-rtbpd026,mbNF26,1,1,18,30,18,28,NA
+sub-rtbpd027,mbNF27,1,1,23,24,23,29,NA
+sub-rtbpd028,mbNF28,1,1,32,27,31,33,NA
+sub-rtbpd030,mbNF30,1,1,26,24,35,27,NA
+sub-rtbpd038,mbNF38,1,1,30,19,19,NA,NA
+sub-rtbpd039,mbNF39,1,1,28,31,20,NA,NA
+sub-rtbpd046,mbNF46,1,1,26,23,NA,NA,NA
+sub-rtbpd048,mbNF48,1,1,20,24,NA,NA,NA
