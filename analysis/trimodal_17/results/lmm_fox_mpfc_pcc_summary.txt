@@ -1,0 +1,35 @@
+======================================================================
+LMM: connectivity ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)
+======================================================================
+
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                             MixedLM                  Dependent Variable:                  connectivity
+No. Observations:                  85                       Method:                              REML        
+No. Groups:                        17                       Scale:                               0.0036      
+Min. group size:                   5                        Log-Likelihood:                      93.3975     
+Max. group size:                   5                        Converged:                           Yes         
+Mean group size:                   5.0                                                                       
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.160    0.018  8.738 0.000  0.124  0.196
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_loc]       0.051    0.021  2.479 0.013  0.011  0.092
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.012    0.021 -0.566 0.571 -0.052  0.029
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.016    0.021 -0.772 0.440 -0.056  0.025
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.058    0.021 -2.817 0.005 -0.099 -0.018
+Group Var                                                           0.002    0.018                           
+=============================================================================================================
+
+
+----------------------------------------------------------------------
+Omnibus likelihood-ratio test (condition effect overall)
+----------------------------------------------------------------------
+LR chi2(4) = 25.3188, p = 0.000043
+
+----------------------------------------------------------------------
+Specific contrast of interest: rest_nf1_pre vs rest_nf2_post
+(this is the coefficient for C(...)[T.rest_nf2_post] above,
+ since rest_nf1_pre is the reference level)
+----------------------------------------------------------------------
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]: coef=-0.0582  se=0.0207  p=0.004853
