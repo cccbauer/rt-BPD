@@ -1,0 +1,22 @@
+======================================================================
+Microstate C (4-class) mean segment duration: outlier robustness check
+======================================================================
+
+Original LMM (n=17): nf1_pre vs nf2_post coef=-0.0367  p=0.052694  (p_fdr=0.251 within the 12-measure 4-class family)
+
+sub-rtbpd028 at nf1_pre = 0.511s -- vs. everyone else's range of 0.054-0.212s
+in ANY condition. This single value is 4-8x a typical value.
+
+Drop rtbpd028 (n=16): coef=-0.0112  p=0.183833
+Drop rtbpd028 + rtbpd027 (n=15, also elevated at nf1_pre): coef=-0.0024  p=0.675344
+
+Rank-based checks (robust to outliers, n=17, no exclusions):
+  Paired t-test, nf1_pre vs nf2_post: t=1.347  p=0.1968
+  Wilcoxon signed-rank, nf1_pre vs nf2_post: W=59.0  p=0.4307
+
+CONCLUSION: the nominal p=0.053 is not a near-miss on FDR (p_fdr=0.251,
+nowhere close) and is not even robust at the UNCORRECTED level -- it is
+carried almost entirely by one or two high-leverage subjects. Once they're
+excluded, or a rank-based test is used instead of the parametric LMM, the
+effect disappears (p=0.18-0.68). This is a null result, not a trend worth
+chasing further.

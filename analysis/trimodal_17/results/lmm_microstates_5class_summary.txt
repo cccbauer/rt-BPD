@@ -1,0 +1,389 @@
+======================================================================
+LMM: Microstate A (5-class): time coverage (fraction)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0125 
+Min. group size:                      4                         Log-Likelihood:                       33.9793
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.208    0.034  6.059 0.000  0.141  0.275
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.021    0.038 -0.552 0.581 -0.096  0.054
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.032    0.038  0.828 0.408 -0.043  0.107
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.055    0.038  1.434 0.152 -0.020  0.130
+Group Var                                                           0.008    0.039                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 4.6986, p = 0.195242
+nf1_pre vs nf2_post: coef=0.0549  se=0.0383  p=0.151547
+
+======================================================================
+LMM: Microstate A (5-class): mean segment duration (s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.0003  
+Min. group size:                     4                         Log-Likelihood:                       152.6086
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.074    0.006 13.259 0.000  0.063  0.085
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.004    0.006 -0.615 0.538 -0.015  0.008
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.004    0.006  0.685 0.493 -0.007  0.015
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.009    0.006  1.473 0.141 -0.003  0.020
+Group Var                                                           0.000    0.007                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 4.9040, p = 0.178966
+nf1_pre vs nf2_post: coef=0.0086  se=0.0058  p=0.140752
+
+======================================================================
+LMM: Microstate A (5-class): occurrence rate (segments/s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value    
+No. Observations:                   68                        Method:                               REML     
+No. Groups:                         17                        Scale:                                1.0983   
+Min. group size:                    4                         Log-Likelihood:                       -103.8068
+Max. group size:                    4                         Converged:                            Yes      
+Mean group size:                    4.0                                                                      
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           2.522    0.276  9.137 0.000  1.981  3.063
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.116    0.359 -0.321 0.748 -0.820  0.589
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.283    0.359  0.788 0.431 -0.421  0.988
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.458    0.359  1.274 0.203 -0.247  1.162
+Group Var                                                           0.197    0.184                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 3.2702, p = 0.351809
+nf1_pre vs nf2_post: coef=0.4578  se=0.3595  p=0.202827
+
+======================================================================
+LMM: Microstate B (5-class): time coverage (fraction)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0140 
+Min. group size:                      4                         Log-Likelihood:                       33.6052
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.309    0.033  9.400 0.000  0.245  0.374
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.008    0.041 -0.195 0.846 -0.087  0.072
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.034    0.041 -0.838 0.402 -0.114  0.046
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.058    0.041 -1.433 0.152 -0.138  0.021
+Group Var                                                           0.004    0.027                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 2.6367, p = 0.451093
+nf1_pre vs nf2_post: coef=-0.0582  se=0.0406  p=0.151937
+
+======================================================================
+LMM: Microstate B (5-class): mean segment duration (s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.0008  
+Min. group size:                     4                         Log-Likelihood:                       130.6375
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.096    0.007 13.663 0.000  0.082  0.109
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.008    0.010 -0.875 0.382 -0.027  0.010
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.014    0.010 -1.489 0.136 -0.033  0.004
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.017    0.010 -1.826 0.068 -0.036  0.001
+Group Var                                                           0.000    0.004                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 3.9423, p = 0.267757
+nf1_pre vs nf2_post: coef=-0.0174  se=0.0095  p=0.067804
+
+======================================================================
+LMM: Microstate B (5-class): occurrence rate (segments/s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.3068  
+Min. group size:                     4                         Log-Likelihood:                       -74.2255
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           3.177    0.212 14.965 0.000  2.761  3.593
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.098    0.190  0.517 0.605 -0.274  0.471
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.060    0.190  0.314 0.753 -0.313  0.432
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.066    0.190 -0.347 0.729 -0.438  0.306
+Group Var                                                           0.460    0.395                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 0.9011, p = 0.825169
+nf1_pre vs nf2_post: coef=-0.0659  se=0.1900  p=0.728584
+
+======================================================================
+LMM: Microstate C (5-class): time coverage (fraction)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0059 
+Min. group size:                      4                         Log-Likelihood:                       62.0446
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.209    0.021  9.950 0.000  0.167  0.250
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.020    0.026 -0.770 0.441 -0.072  0.031
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.004    0.026  0.142 0.887 -0.048  0.055
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.023    0.026  0.881 0.378 -0.028  0.075
+Group Var                                                           0.002    0.016                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 2.8388, p = 0.417147
+nf1_pre vs nf2_post: coef=0.0231  se=0.0263  p=0.378257
+
+======================================================================
+LMM: Microstate C (5-class): mean segment duration (s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.0001  
+Min. group size:                     4                         Log-Likelihood:                       198.6120
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.071    0.002 28.938 0.000  0.066  0.076
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.004    0.003 -1.190 0.234 -0.010  0.002
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.001    0.003 -0.335 0.737 -0.007  0.005
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.001    0.003  0.273 0.785 -0.005  0.007
+Group Var                                                           0.000    0.002                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 2.5113, p = 0.473258
+nf1_pre vs nf2_post: coef=0.0009  se=0.0032  p=0.785103
+
+======================================================================
+LMM: Microstate C (5-class): occurrence rate (segments/s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.7360  
+Min. group size:                     4                         Log-Likelihood:                       -93.4533
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           2.830    0.240 11.777 0.000  2.359  3.301
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.175    0.294 -0.596 0.551 -0.752  0.401
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.101    0.294  0.343 0.732 -0.476  0.678
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.317    0.294  1.078 0.281 -0.259  0.894
+Group Var                                                           0.246    0.204                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 3.0231, p = 0.388078
+nf1_pre vs nf2_post: coef=0.3174  se=0.2943  p=0.280834
+
+======================================================================
+LMM: Microstate D (5-class): time coverage (fraction)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0070 
+Min. group size:                      4                         Log-Likelihood:                       59.7883
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.207    0.021  9.768 0.000  0.166  0.249
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.023    0.029  0.791 0.429 -0.034  0.079
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.013    0.029  0.466 0.641 -0.043  0.070
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.004    0.029 -0.143 0.886 -0.060  0.052
+Group Var                                                           0.001    0.012                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 1.1623, p = 0.762067
+nf1_pre vs nf2_post: coef=-0.0041  se=0.0287  p=0.886217
+
+======================================================================
+LMM: Microstate D (5-class): mean segment duration (s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.0001  
+Min. group size:                     4                         Log-Likelihood:                       195.1326
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.070    0.003 27.623 0.000  0.065  0.075
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.003    0.004  0.780 0.436 -0.004  0.010
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.001    0.004 -0.305 0.760 -0.008  0.006
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.003    0.004 -0.752 0.452 -0.010  0.004
+Group Var                                                           0.000    0.001                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 2.5844, p = 0.460226
+nf1_pre vs nf2_post: coef=-0.0027  se=0.0035  p=0.451939
+
+======================================================================
+LMM: Microstate D (5-class): occurrence rate (segments/s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+============================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value   
+No. Observations:                   68                        Method:                               REML    
+No. Groups:                         17                        Scale:                                0.7539  
+Min. group size:                    4                         Log-Likelihood:                       -91.7434
+Max. group size:                    4                         Converged:                            Yes     
+Mean group size:                    4.0                                                                     
+------------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z    P>|z| [0.025 0.975]
+------------------------------------------------------------------------------------------------------------
+Intercept                                                          2.835    0.229 12.402 0.000  2.387  3.283
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.119    0.298  0.400 0.690 -0.465  0.703
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.260    0.298  0.872 0.383 -0.324  0.843
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.100    0.298  0.335 0.738 -0.484  0.683
+Group Var                                                          0.134    0.152                           
+============================================================================================================
+
+
+Omnibus LR chi2(3) = 0.8156, p = 0.845735
+nf1_pre vs nf2_post: coef=0.0998  se=0.2978  p=0.737639
+
+======================================================================
+LMM: Microstate E (5-class): time coverage (fraction)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0272 
+Min. group size:                      4                         Log-Likelihood:                       14.1950
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.067    0.044  1.534 0.125 -0.019  0.153
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.027    0.057  0.470 0.639 -0.084  0.137
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.015    0.057 -0.262 0.793 -0.126  0.096
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.016    0.057 -0.279 0.780 -0.127  0.095
+Group Var                                                           0.005    0.030                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 0.7714, p = 0.856303
+nf1_pre vs nf2_post: coef=-0.0158  se=0.0565  p=0.780297
+
+======================================================================
+LMM: Microstate E (5-class): mean segment duration (s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0030 
+Min. group size:                      4                         Log-Likelihood:                       86.0617
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.062    0.014  4.383 0.000  0.034  0.090
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.008    0.019  0.450 0.653 -0.028  0.045
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.002    0.019  0.121 0.904 -0.034  0.039
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.001    0.019 -0.033 0.974 -0.037  0.036
+Group Var                                                           0.000    0.009                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 0.3092, p = 0.958297
+nf1_pre vs nf2_post: coef=-0.0006  se=0.0187  p=0.973933
+
+======================================================================
+LMM: Microstate E (5-class): occurrence rate (segments/s)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.5804  
+Min. group size:                     4                         Log-Likelihood:                       -84.8559
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.622    0.208  2.992 0.003  0.214  1.029
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.067    0.261  0.257 0.797 -0.445  0.579
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.311    0.261 -1.190 0.234 -0.823  0.201
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.265    0.261 -1.015 0.310 -0.777  0.247
+Group Var                                                           0.154    0.160                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 3.2177, p = 0.359261
+nf1_pre vs nf2_post: coef=-0.2652  se=0.2613  p=0.310120

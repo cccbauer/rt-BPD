@@ -1,0 +1,111 @@
+======================================================================
+LMM: Fz-Pz imaginary coherence, theta (4-8Hz)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0028 
+Min. group size:                      4                         Log-Likelihood:                       83.4976
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.107    0.015  6.952 0.000  0.077  0.137
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.006    0.018  0.355 0.723 -0.029  0.042
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.002    0.018 -0.135 0.892 -0.038  0.033
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.005    0.018  0.288 0.773 -0.030  0.041
+Group Var                                                           0.001    0.015                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 0.3448, p = 0.951386
+
+Contrast of interest: rest_nf1_pre vs rest_nf2_post
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]: coef=0.0052  se=0.0182  p=0.773149
+
+======================================================================
+LMM: Fz-Pz imaginary coherence, alpha (8-13Hz)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+===========================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value  
+No. Observations:                   68                        Method:                               REML   
+No. Groups:                         17                        Scale:                                0.0043 
+Min. group size:                    4                         Log-Likelihood:                       70.1100
+Max. group size:                    4                         Converged:                            Yes    
+Mean group size:                    4.0                                                                    
+-----------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z   P>|z| [0.025 0.975]
+-----------------------------------------------------------------------------------------------------------
+Intercept                                                          0.109    0.019 5.743 0.000  0.071  0.146
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.002    0.022 0.106 0.915 -0.042  0.046
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.004    0.022 0.173 0.863 -0.040  0.048
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.033    0.022 1.455 0.146 -0.011  0.077
+Group Var                                                          0.002    0.018                          
+===========================================================================================================
+
+
+Omnibus LR chi2(3) = 2.9033, p = 0.406768
+
+Contrast of interest: rest_nf1_pre vs rest_nf2_post
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]: coef=0.0327  se=0.0225  p=0.145718
+
+======================================================================
+LMM: Frontal midline (Fz) theta power, log10
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+===========================================================================================================
+Model:                               MixedLM                  Dependent Variable:                  value   
+No. Observations:                    68                       Method:                              REML    
+No. Groups:                          17                       Scale:                               0.1536  
+Min. group size:                     4                        Log-Likelihood:                      -49.1197
+Max. group size:                     4                        Converged:                           Yes     
+Mean group size:                     4.0                                                                   
+-----------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z   P>|z| [0.025 0.975]
+-----------------------------------------------------------------------------------------------------------
+Intercept                                                          0.215    0.133 1.618 0.106 -0.045  0.476
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.123    0.134 0.915 0.360 -0.140  0.387
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.228    0.134 1.698 0.090 -0.035  0.492
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.263    0.134 1.959 0.050 -0.000  0.527
+Group Var                                                          0.147    0.193                          
+===========================================================================================================
+
+
+Omnibus LR chi2(3) = 4.7294, p = 0.192720
+
+Contrast of interest: rest_nf1_pre vs rest_nf2_post
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]: coef=0.2634  se=0.1344  p=0.050116
+
+======================================================================
+LMM: Frontal alpha asymmetry, ln(F4)-ln(F3)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                               MixedLM                   Dependent Variable:                   value   
+No. Observations:                    68                        Method:                               REML    
+No. Groups:                          17                        Scale:                                0.1457  
+Min. group size:                     4                         Log-Likelihood:                       -35.6099
+Max. group size:                     4                         Converged:                            Yes     
+Mean group size:                     4.0                                                                     
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                          -0.030    0.094 -0.316 0.752 -0.213  0.154
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post]  0.029    0.131  0.222 0.824 -0.228  0.286
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]   0.005    0.131  0.036 0.972 -0.252  0.261
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.026    0.131  0.197 0.844 -0.231  0.282
+Group Var                                                           0.004    0.043                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 0.0800, p = 0.994126
+
+Contrast of interest: rest_nf1_pre vs rest_nf2_post
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]: coef=0.0258  se=0.1309  p=0.843987

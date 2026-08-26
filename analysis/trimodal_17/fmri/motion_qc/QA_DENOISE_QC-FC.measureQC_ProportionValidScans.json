@@ -1,0 +1,6 @@
+{
+ "BeforeDenoising_PercentOverlap": 0.7911327149804104,
+ "BeforeDenoising_PercentSignificantEdges": [0.0600541742826312,0],
+ "AfterDenoising_PercentOverlap": 0.8590647829124782,
+ "AfterDenoising_PercentSignificantEdges": [0.07040654736045518,0]
+}

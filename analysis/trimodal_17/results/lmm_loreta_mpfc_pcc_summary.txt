@@ -1,0 +1,51 @@
+======================================================================
+LMM: eLORETA MPFC-PCC imaginary coherence, theta (4-8Hz)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                                MixedLM                   Dependent Variable:                   value  
+No. Observations:                     68                        Method:                               REML   
+No. Groups:                           17                        Scale:                                0.0026 
+Min. group size:                      4                         Log-Likelihood:                       85.9772
+Max. group size:                      4                         Converged:                            Yes    
+Mean group size:                      4.0                                                                    
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.072    0.015  4.928 0.000  0.044  0.101
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.011    0.018 -0.639 0.523 -0.046  0.023
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.002    0.018 -0.119 0.905 -0.037  0.032
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post]  0.023    0.018  1.309 0.190 -0.011  0.058
+Group Var                                                           0.001    0.013                           
+=============================================================================================================
+
+
+Omnibus LR chi2(3) = 4.2029, p = 0.240371
+nf1_pre vs nf2_post: coef=0.0231  se=0.0176  p=0.190380
+
+======================================================================
+LMM: eLORETA MPFC-PCC imaginary coherence, alpha (8-13Hz)
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+===========================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value  
+No. Observations:                   68                        Method:                               REML   
+No. Groups:                         17                        Scale:                                0.0052 
+Min. group size:                    4                         Log-Likelihood:                       65.9057
+Max. group size:                    4                         Converged:                            Yes    
+Mean group size:                    4.0                                                                    
+-----------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z   P>|z| [0.025 0.975]
+-----------------------------------------------------------------------------------------------------------
+Intercept                                                          0.067    0.020 3.400 0.001  0.028  0.106
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.004    0.025 0.153 0.879 -0.045  0.052
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.014    0.025 0.585 0.559 -0.034  0.063
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.048    0.025 1.959 0.050 -0.000  0.097
+Group Var                                                          0.001    0.016                          
+===========================================================================================================
+
+
+Omnibus LR chi2(3) = 4.8321, p = 0.184516
+nf1_pre vs nf2_post: coef=0.0484  se=0.0247  p=0.050108

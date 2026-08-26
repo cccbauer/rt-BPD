@@ -1,0 +1,60 @@
+battery,measure,label,coef,p_raw,p_fdr_within_battery,p_fdr_all57,sig_within_battery,sig_all57
+aperiodic exponent (4),aperiodic_frontal,frontal 1/f aperiodic exponent,0.3149101525044809,9.035390612006568e-05,0.0003614156244802,0.005330880461083875,True,True
+aperiodic exponent (4),aperiodic_central,central 1/f aperiodic exponent,0.3664560065478134,0.0002321204162191,0.0004642408324382,0.00684755227846345,True,True
+aperiodic exponent (4),aperiodic_parietal,parietal 1/f aperiodic exponent,0.2856251118868707,0.0024640295661295,0.0032853727548394,0.04845924813388016,True,True
+extended power/conn (22),eeg_power_frontal_theta,frontal theta power (log10 uV^2/Hz),0.2740729720872913,0.039344852889305,0.3189599985666731,0.305497401224573,False,False
+eLORETA MPFC-PCC (2),eeg_loreta_mpfc_pcc_alpha,"eLORETA MPFC-PCC imaginary coherence, alpha (8-13Hz)",0.0483993884275223,0.0501082100693143,0.1002164201386287,0.305497401224573,False,False
+original (4),orig_power_theta_Fz,Fz theta power,0.2634,0.050116,0.200464,0.305497401224573,False,False
+extended power/conn (22),eeg_power_frontal_delta,frontal delta power (log10 uV^2/Hz),0.2644918251618571,0.0505710640884687,0.3189599985666731,0.305497401224573,False,False
+extended power/conn (22),eeg_power_central_theta,central theta power (log10 uV^2/Hz),0.3269858868282226,0.0511322098030385,0.3189599985666731,0.305497401224573,False,False
+microstates 4-class (12),ms_C_meandurs,Microstate C: mean segment duration (s),-0.0366525003339027,0.0526940386091666,0.2511758993249237,0.305497401224573,False,False
+microstates 4-class (12),ms_B_occurrences,Microstate B: occurrence rate (segments/s),0.4555007310168254,0.058830429959392,0.2511758993249237,0.305497401224573,False,False
+microstates 4-class (12),ms_D_meandurs,Microstate D: mean segment duration (s),-0.0083046270085602,0.0627939748312309,0.2511758993249237,0.305497401224573,False,False
+extended power/conn (22),eeg_power_central_delta,central delta power (log10 uV^2/Hz),0.2975178622222765,0.0677940511406978,0.3189599985666731,0.305497401224573,False,False
+microstates 5-class (15),ms5_B_meandurs,Microstate B (5-class): mean segment duration (s),-0.0174395370776641,0.0678038379596134,0.5697637983486372,0.305497401224573,False,False
+extended power/conn (22),eeg_conn_F3F4_alpha,F3F4 imaginary coherence (alpha),0.0598819311532604,0.0724909087651529,0.3189599985666731,0.305497401224573,False,False
+aperiodic exponent (4),aperiodic_occipital,occipital 1/f aperiodic exponent,0.1412973371234541,0.0829139806640771,0.0829139806640771,0.32612832394536995,False,False
+extended power/conn (22),eeg_power_occipital_beta,occipital beta power (log10 uV^2/Hz),-0.1442968001720567,0.0926560365582654,0.33973880071364,0.34166913480860367,False,False
+microstates 4-class (12),ms_C_timecov,Microstate C: time coverage (fraction),-0.0660820851574136,0.1113056110124299,0.2625940763207421,0.3706294963768361,False,False
+extended power/conn (22),eeg_power_parietal_beta,parietal beta power (log10 uV^2/Hz),-0.1573416169987779,0.113073405674289,0.3553735606906226,0.3706294963768361,False,False
+microstates 5-class (15),ms5_A_meandurs,Microstate A (5-class): mean segment duration (s),0.0086076474899832,0.1407519171193621,0.5697637983486372,0.38846479754106733,False,False
+original (4),orig_conn_alpha_FzPz,"Fz-Pz coherence, alpha",0.0327,0.145718,0.291436,0.38846479754106733,False,False
+microstates 4-class (12),ms_A_timecov,Microstate A: time coverage (fraction),0.0472078189019368,0.1468387284067867,0.2625940763207421,0.38846479754106733,False,False
+microstates 5-class (15),ms5_A_timecov,Microstate A (5-class): time coverage (fraction),0.0549090438367328,0.1515473262822586,0.5697637983486372,0.38846479754106733,False,False
+microstates 5-class (15),ms5_B_timecov,Microstate B (5-class): time coverage (fraction),-0.0581776316974795,0.1519370128929699,0.5697637983486372,0.38846479754106733,False,False
+microstates 4-class (12),ms_A_meandurs,Microstate A: mean segment duration (s),0.0067018186030149,0.1605452534491526,0.2625940763207421,0.38846479754106733,False,False
+microstates 4-class (12),ms_B_timecov,Microstate B: time coverage (fraction),0.0409731157865226,0.1646037277716387,0.2625940763207421,0.38846479754106733,False,False
+microstates 4-class (12),ms_A_occurrences,Microstate A: occurrence rate (segments/s),0.3858150936123294,0.1750627175471614,0.2625940763207421,0.397257705203174,False,False
+eLORETA MPFC-PCC (2),eeg_loreta_mpfc_pcc_theta,"eLORETA MPFC-PCC imaginary coherence, theta (4-8Hz)",0.0230907724636049,0.1903800928461217,0.1903800928461217,0.4054705555429024,False,False
+extended power/conn (22),eeg_power_frontal_beta,frontal beta power (log10 uV^2/Hz),-0.1205170016486043,0.1924267043254452,0.4552079592669013,0.4054705555429024,False,False
+microstates 5-class (15),ms5_A_occurrences,Microstate A (5-class): occurrence rate (segments/s),0.4577937835133667,0.2028273299849062,0.6084819899547188,0.4126487058313609,False,False
+extended power/conn (22),eeg_power_parietal_theta,parietal theta power (log10 uV^2/Hz),0.1820063634615477,0.2420295505221562,0.4552079592669013,0.4588672865411906,False,False
+extended power/conn (22),eeg_conn_P3P4_alpha,P3P4 imaginary coherence (alpha),0.0190044474394374,0.2469982936814089,0.4552079592669013,0.4588672865411906,False,False
+extended power/conn (22),eeg_conn_FzOz_alpha,FzOz imaginary coherence (alpha),0.0220670435356293,0.2488771723613237,0.4552079592669013,0.4588672865411906,False,False
+extended power/conn (22),eeg_power_parietal_delta,parietal delta power (log10 uV^2/Hz),0.1726259673695311,0.2583914354592518,0.4552079592669013,0.4619725664271472,False,False
+extended power/conn (22),eeg_power_central_beta,central beta power (log10 uV^2/Hz),-0.0815499193709612,0.2689865213849871,0.4552079592669013,0.46677072828571287,False,False
+microstates 5-class (15),ms5_C_occurrences,Microstate C (5-class): occurrence rate (segments/s),0.3173517541145748,0.2808337285362451,0.6645435668690896,0.4734054281039561,False,False
+microstates 5-class (15),ms5_E_occurrences,Microstate E (5-class): occurrence rate (segments/s),-0.2652265936530754,0.3101203312055751,0.6645435668690896,0.5082527650313591,False,False
+microstates 4-class (12),ms_D_timecov,Microstate D: time coverage (fraction),-0.0220988495310455,0.324546508518637,0.4327286780248493,0.5175201081783671,False,False
+extended power/conn (22),eeg_power_central_alpha,central alpha power (log10 uV^2/Hz),0.1035324490247781,0.346459920884628,0.544437018532987,0.5379246140050804,False,False
+microstates 5-class (15),ms5_C_timecov,Microstate C (5-class): time coverage (fraction),0.0231490409617255,0.3782572699727591,0.7092323811989233,0.5722353571382766,False,False
+microstates 5-class (15),ms5_D_meandurs,Microstate D (5-class): mean segment duration (s),-0.0026531473537662,0.4519386049254594,0.7532310082090992,0.6623402965397115,False,False
+microstates 4-class (12),ms_B_meandurs,Microstate B: mean segment duration (s),0.0043118415652183,0.4639263652790274,0.5567116383348328,0.6623402965397115,False,False
+extended power/conn (22),eeg_conn_P3P4_theta,P3P4 imaginary coherence (theta),-0.0136190842339352,0.4825614566208913,0.6601270551392129,0.6623402965397115,False,False
+extended power/conn (22),eeg_power_occipital_delta,occipital delta power (log10 uV^2/Hz),0.0884731156596354,0.4827225890035185,0.6601270551392129,0.6623402965397115,False,False
+extended power/conn (22),eeg_power_frontal_alpha,frontal alpha power (log10 uV^2/Hz),0.0620862248755425,0.5100981789712099,0.6601270551392129,0.6839952854386678,False,False
+extended power/conn (22),eeg_power_occipital_theta,occipital theta power (log10 uV^2/Hz),0.0687436634529883,0.6041091769602678,0.7270263973265828,0.7920542542367955,False,False
+extended power/conn (22),eeg_conn_F3F4_theta,F3F4 imaginary coherence (theta),0.0088484709200977,0.6278864340547761,0.7270263973265828,0.805332600200691,False,False
+microstates 5-class (15),ms5_B_occurrences,Microstate B (5-class): occurrence rate (segments/s),-0.0659263211488514,0.7285837777426091,0.9058884466038252,0.9066813217391425,False,False
+microstates 5-class (15),ms5_D_occurrences,Microstate D (5-class): occurrence rate (segments/s),0.0997633174626548,0.7376390414148957,0.9058884466038252,0.9066813217391425,False,False
+original (4),orig_conn_theta_FzPz,"Fz-Pz coherence, theta",0.0052,0.773149,0.843987,0.9082567824119397,False,False
+microstates 5-class (15),ms5_E_timecov,Microstate E (5-class): time coverage (fraction),-0.0157680757854702,0.7802965382891693,0.9058884466038252,0.9082567824119397,False,False
+microstates 5-class (15),ms5_C_meandurs,Microstate C (5-class): mean segment duration (s),0.0008658960517862,0.7851033203899819,0.9058884466038252,0.9082567824119397,False,False
+extended power/conn (22),eeg_power_parietal_alpha,parietal alpha power (log10 uV^2/Hz),0.0230815307140219,0.8379264035784726,0.92171904393632,0.9395326981132075,False,False
+original (4),orig_alpha_asymmetry,Frontal alpha asymmetry,0.0258,0.843987,0.843987,0.9395326981132075,False,False
+microstates 5-class (15),ms5_D_timecov,Microstate D (5-class): time coverage (fraction),-0.0041123773155086,0.8862168684205953,0.9495180733077808,0.9682739858669468,False,False
+extended power/conn (22),eeg_power_occipital_alpha,occipital alpha power (log10 uV^2/Hz),-0.0076258915287379,0.9444107638548233,0.9758173514623648,0.9867588625051316,False,False
+microstates 5-class (15),ms5_E_meandurs,Microstate E (5-class): mean segment duration (s),-0.0006105491975731,0.9739331338328112,0.9739331338328112,0.9867588625051316,False,False
+microstates 4-class (12),ms_C_occurrences,Microstate C: occurrence rate (segments/s),0.0063053737776629,0.9744412872376014,0.9867588625051316,0.9867588625051316,False,False
+extended power/conn (22),eeg_conn_FzOz_theta,FzOz imaginary coherence (theta),-0.0008399810132046,0.9758173514623648,0.9758173514623648,0.9867588625051316,False,False
+microstates 4-class (12),ms_D_occurrences,Microstate D: occurrence rate (segments/s),0.0030730094513224,0.9867588625051316,0.9867588625051316,0.9867588625051316,False,False

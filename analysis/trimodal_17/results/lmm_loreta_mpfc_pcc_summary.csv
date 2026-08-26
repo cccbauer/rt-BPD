@@ -1,0 +1,3 @@
+measure,label,n,omnibus_p,nf1pre_vs_nf2post_coef,nf1pre_vs_nf2post_p,omnibus_p_fdr,nf1pre_vs_nf2post_p_fdr
+eeg_loreta_mpfc_pcc_theta,"eLORETA MPFC-PCC imaginary coherence, theta (4-8Hz)",17,0.2403710441169628,0.023090772463604938,0.19038009284612178,0.2403710441169628,0.19038009284612178
+eeg_loreta_mpfc_pcc_alpha,"eLORETA MPFC-PCC imaginary coherence, alpha (8-13Hz)",17,0.18451595026696674,0.04839938842752232,0.05010821006931438,0.2403710441169628,0.10021642013862876

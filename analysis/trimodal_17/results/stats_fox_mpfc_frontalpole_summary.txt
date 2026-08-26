@@ -1,0 +1,49 @@
+======================================================================
+Fox-MPFC to frontal pole (cluster001, MNI [2,60,24])
+n=17 trimodal cohort
+======================================================================
+
+----------------------------------------------------------------------
+1. LMM: connectivity ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)
+----------------------------------------------------------------------
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                             MixedLM                  Dependent Variable:                  connectivity
+No. Observations:                  85                       Method:                              REML        
+No. Groups:                        17                       Scale:                               0.0086      
+Min. group size:                   5                        Log-Likelihood:                      54.5561     
+Max. group size:                   5                        Converged:                           Yes         
+Mean group size:                   5.0                                                                       
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.294    0.033  9.012 0.000  0.230  0.358
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_loc]       0.079    0.032  2.469 0.014  0.016  0.141
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.037    0.032 -1.176 0.240 -0.100  0.025
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.059    0.032 -1.846 0.065 -0.121  0.004
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.068    0.032 -2.120 0.034 -0.130 -0.005
+Group Var                                                           0.009    0.048                           
+=============================================================================================================
+
+
+Omnibus LR chi2(4) = 24.6047, p = 0.000060
+rest_nf1_pre vs rest_nf2_post: coef=-0.0675  se=0.0319  p=0.034031
+
+----------------------------------------------------------------------
+2. F-test: sequential adjacent-difference contrast matrix
+   C = [[1,-1,0,0,0],[0,1,-1,0,0],[0,0,1,-1,0],[0,0,0,1,-1]]
+   (Hotelling's T^2 on per-subject contrast scores, matching CONN's
+   within-subject repeated-measures GLM for this contrast matrix)
+----------------------------------------------------------------------
+Per-contrast mean scores (loc-nf1pre, nf1pre-nf1post, nf1post-nf2pre, nf2pre-nf2post):
+  [0.0787 0.0375 0.0213 0.0087]
+Hotelling's T^2 = 43.6823
+F(4,13) = 8.8730, p = 0.001107
+
+----------------------------------------------------------------------
+3. Directional t-contrast: linear trend [2, 1, 0, -1, -2]
+   (one-sample t-test on per-subject weighted sum; positive t means
+   connectivity decreases monotonically loc -> nf2_post)
+----------------------------------------------------------------------
+Mean trend score = 0.3512 (SD=0.2247)
+t(16) = 6.4443, p = 0.000008

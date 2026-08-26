@@ -1,0 +1,39 @@
+======================================================================
+Motion QC: mean framewise displacement (FD), n=17
+======================================================================
+
+1. Omnibus LR chi2(4)=11.7144, p=0.0196
+   nf1_pre vs nf2_post: coef=-0.0171  p=0.1124
+
+----------------------------------------------------------------------
+2. Motion confound check per cluster
+----------------------------------------------------------------------
+fmri_mpfc_pcc: raw connectivity vs raw FD  r=-0.145 p=0.4120  (n=34)
+fmri_mpfc_pcc: connectivity CHANGE vs FD CHANGE  r=-0.154 p=0.5557  (n=17)
+fox_mpfc_ldlpfc: raw connectivity vs raw FD  r=-0.050 p=0.7770  (n=34)
+fox_mpfc_ldlpfc: connectivity CHANGE vs FD CHANGE  r=-0.303 p=0.2379  (n=17)
+fox_mpfc_precuneus: raw connectivity vs raw FD  r=-0.094 p=0.5971  (n=34)
+fox_mpfc_precuneus: connectivity CHANGE vs FD CHANGE  r=0.315 p=0.2183  (n=17)
+fox_mpfc_accmidfrontal: raw connectivity vs raw FD  r=0.091 p=0.6089  (n=34)
+fox_mpfc_accmidfrontal: connectivity CHANGE vs FD CHANGE  r=0.262 p=0.3107  (n=17)
+
+----------------------------------------------------------------------
+3. CONN denoising QC-FC (whole-connectome, not cluster-specific)
+----------------------------------------------------------------------
+% of all connectome edges significantly associated with each QC covariate,
+before vs after denoising (source: results/qa/QA_GUIrequest_DataQuality_2026_08_21):
+  Mean Motion:            3.86% -> 5.32%
+  Invalid Scans:          6.08% -> 7.02%
+  Proportion Valid Scans: 6.01% -> 7.04%
+All values are small and close to the 5% chance level both before and
+after; this whole-connectome check is a coarser, less directly relevant
+signal than the per-cluster confound checks in section 2 above, which
+are the correct test for whether OUR specific findings are motion-driven.
+
+CONCLUSION: none of the 4 headline connectivity findings (PCC, lDLPFC,
+precuneus, ACC/mid-frontal) show a significant motion confound, either
+in raw connectivity-vs-FD terms or in the exact change-vs-change contrast
+used for each cluster's own headline result (all |r|<=0.32, all p>0.21).
+The nf1_pre-vs-nf2_post FD difference specifically (the main hypothesis
+contrast) is also not significant (p=0.11), though FD does vary somewhat
+across the full 5-condition design (omnibus p=0.02).

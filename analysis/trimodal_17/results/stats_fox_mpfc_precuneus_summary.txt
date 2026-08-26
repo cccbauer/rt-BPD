@@ -1,0 +1,37 @@
+======================================================================
+Fox-MPFC to precuneus (MNI [-18,-72,50])
+n=17 trimodal cohort
+======================================================================
+
+----------------------------------------------------------------------
+1. LMM: connectivity ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)
+----------------------------------------------------------------------
+                                    Mixed Linear Model Regression Results
+=============================================================================================================
+Model:                             MixedLM                  Dependent Variable:                  connectivity
+No. Observations:                  85                       Method:                              REML        
+No. Groups:                        17                       Scale:                               0.0089      
+Min. group size:                   5                        Log-Likelihood:                      58.2039     
+Max. group size:                   5                        Converged:                           Yes         
+Mean group size:                   5.0                                                                       
+-------------------------------------------------------------------------------------------------------------
+                                                                   Coef.  Std.Err.   z    P>|z| [0.025 0.975]
+-------------------------------------------------------------------------------------------------------------
+Intercept                                                           0.006    0.028  0.218 0.827 -0.049  0.061
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_loc]      -0.031    0.032 -0.972 0.331 -0.095  0.032
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] -0.011    0.032 -0.338 0.736 -0.074  0.052
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  -0.020    0.032 -0.611 0.541 -0.083  0.044
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] -0.026    0.032 -0.813 0.416 -0.090  0.037
+Group Var                                                           0.004    0.026                           
+=============================================================================================================
+
+
+Omnibus LR chi2(4) = 1.2607, p = 0.868009
+rest_nf1_pre vs rest_nf2_post: coef=-0.0263  se=0.0324  p=0.416090
+
+----------------------------------------------------------------------
+2. Discovery correlation: (rest_nf2_post - rest_nf1_pre) connectivity
+   change vs ZAN-BPD-SR change
+----------------------------------------------------------------------
+Pearson:  r=-0.5509, p=0.021924  (n=17)
+Spearman: r=-0.5445, p=0.023839  (n=17)

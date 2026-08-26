@@ -1,0 +1,103 @@
+======================================================================
+LMM: frontal 1/f aperiodic exponent
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+============================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value   
+No. Observations:                   68                        Method:                               REML    
+No. Groups:                         17                        Scale:                                0.0550  
+Min. group size:                    4                         Log-Likelihood:                       -14.0352
+Max. group size:                    4                         Converged:                            Yes     
+Mean group size:                    4.0                                                                     
+------------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z    P>|z| [0.025 0.975]
+------------------------------------------------------------------------------------------------------------
+Intercept                                                          1.839    0.073 25.058 0.000  1.695  1.983
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.141    0.080  1.753 0.080 -0.017  0.299
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.192    0.080  2.381 0.017  0.034  0.349
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.315    0.080  3.915 0.000  0.157  0.473
+Group Var                                                          0.037    0.088                           
+============================================================================================================
+
+
+Omnibus LR chi2(3) = 14.4699, p = 0.002331
+nf1_pre vs nf2_post: coef=0.3149  se=0.0804  p=0.000090
+
+======================================================================
+LMM: central 1/f aperiodic exponent
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+============================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value   
+No. Observations:                   68                        Method:                               REML    
+No. Groups:                         17                        Scale:                                0.0842  
+Min. group size:                    4                         Log-Likelihood:                       -26.6033
+Max. group size:                    4                         Converged:                            Yes     
+Mean group size:                    4.0                                                                     
+------------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z    P>|z| [0.025 0.975]
+------------------------------------------------------------------------------------------------------------
+Intercept                                                          1.902    0.088 21.711 0.000  1.730  2.074
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.165    0.100  1.661 0.097 -0.030  0.360
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.286    0.100  2.872 0.004  0.091  0.481
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.366    0.100  3.681 0.000  0.171  0.562
+Group Var                                                          0.046    0.095                           
+============================================================================================================
+
+
+Omnibus LR chi2(3) = 14.1763, p = 0.002675
+nf1_pre vs nf2_post: coef=0.3665  se=0.0995  p=0.000232
+
+======================================================================
+LMM: parietal 1/f aperiodic exponent
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+============================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value   
+No. Observations:                   68                        Method:                               REML    
+No. Groups:                         17                        Scale:                                0.0756  
+Min. group size:                    4                         Log-Likelihood:                       -20.7849
+Max. group size:                    4                         Converged:                            Yes     
+Mean group size:                    4.0                                                                     
+------------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z    P>|z| [0.025 0.975]
+------------------------------------------------------------------------------------------------------------
+Intercept                                                          1.941    0.077 25.104 0.000  1.790  2.093
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.151    0.094  1.597 0.110 -0.034  0.336
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.199    0.094  2.113 0.035  0.014  0.384
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.286    0.094  3.028 0.002  0.101  0.471
+Group Var                                                          0.026    0.067                           
+============================================================================================================
+
+
+Omnibus LR chi2(3) = 9.3570, p = 0.024902
+nf1_pre vs nf2_post: coef=0.2856  se=0.0943  p=0.002464
+
+======================================================================
+LMM: occipital 1/f aperiodic exponent
+value ~ condition (Treatment, ref=rest_nf1_pre) + (1|subject)  [n=17]
+======================================================================
+                                   Mixed Linear Model Regression Results
+============================================================================================================
+Model:                              MixedLM                   Dependent Variable:                   value   
+No. Observations:                   68                        Method:                               REML    
+No. Groups:                         17                        Scale:                                0.0564  
+Min. group size:                    4                         Log-Likelihood:                       -14.6587
+Max. group size:                    4                         Converged:                            Yes     
+Mean group size:                    4.0                                                                     
+------------------------------------------------------------------------------------------------------------
+                                                                   Coef. Std.Err.   z    P>|z| [0.025 0.975]
+------------------------------------------------------------------------------------------------------------
+Intercept                                                          1.968    0.074 26.668 0.000  1.824  2.113
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf1_post] 0.110    0.081  1.354 0.176 -0.049  0.270
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_pre]  0.127    0.081  1.564 0.118 -0.032  0.287
+C(condition, Treatment(reference="rest_nf1_pre"))[T.rest_nf2_post] 0.141    0.081  1.734 0.083 -0.018  0.301
+Group Var                                                          0.036    0.086                           
+============================================================================================================
+
+
+Omnibus LR chi2(3) = 3.8388, p = 0.279401
+nf1_pre vs nf2_post: coef=0.1413  se=0.0815  p=0.082914

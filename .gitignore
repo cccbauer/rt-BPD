@@ -12,3 +12,7 @@ murfi-rt-PyProject/subjects/*/
 
 # Except the 'emplate' folder
 !murfi-rt-PyProject/subjects/template/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
