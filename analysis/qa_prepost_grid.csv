@@ -1,0 +1,225 @@
+section,stage,item,sub-rtbpd001,sub-rtbpd002,sub-rtbpd003,sub-rtbpd004,sub-rtbpd009,sub-rtbpd010,sub-rtbpd011,sub-rtbpd012,sub-rtbpd013,sub-rtbpd015,sub-rtbpd018,sub-rtbpd020,sub-rtbpd021,sub-rtbpd022,sub-rtbpd024,sub-rtbpd026,sub-rtbpd027,sub-rtbpd028,sub-rtbpd030,sub-rtbpd034,sub-rtbpd038,sub-rtbpd039,sub-rtbpd040,sub-rtbpd045
+,T1,T1_visualQA,,,,,,,,,,,,,,,,,,,,,,,,
+,Free Surfer,FS_visualQA,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep T1w,Mask,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass
+,fMRIprep T1w,Normalization,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass,Pass
+Localizer,fMRIprep func,loc_rest_run1,"Pass
+(1.182, 0.228, 0.156)","Pass
+(0.365, 0.163, 0.074)","Coregistration?
+(0.234, 0.111, 0.051)","Pass
+(0.538, 0.240, 0.116)",,"Pass
+(0.530, 0.142, 0.077)","Pass
+(0.940, 0.115, 0.085)","Pass
+(0.384, 0.107, 0.060)","Coreg?
+One spike
+(1.306, 0.142, 0.119)","Pass
+(0.307, 0.096 ,0.061)","Coregistration?
+(0.316, 0.141, 0.060)","Pass
+(0.247, 0.091, 0.045)","Pass
+(0.278, 0.114, 0.052)","Pass
+(0.325, 0.139, 0.058)","Pass
+(0.281, 0.114, 0.050)","Pass
+(0.253, 0.105, 0.048)","Pass
+(0.290, 0.104, 0.049)","Pass
+(0.241, 0.072, 0.029)","Pass
+(0.334, 0.066, 0.039)","Pass
+(0.357, 0.122, 0.060)","3 Spikes
+(3.872, 0.255, 0.467)","Pass
+(0.485, 0.200, 0.102)","Pass
+(0.334, 0.111, 0.053)","Pass
+(0.361, 0.113, 0.060)"
+,fMRIprep func,loc_rest_run2,"Pass
+(0.776, 0.176, 0.115)","One spike
+(1.058, 0.159, 0.097)","Coregistration?
+(0.260, 0.127, 0.054)","Pass
+(0.731, 0.254, 0.136)",,"One spike
+(1.371, 0.154, 0.120)","Pass
+(0.534, 0.093, 0.063)","Pass
+(0.398, 0.149, 0.076)","Pass
+(0.363, 0.119, 0.071)","Pass
+(0.305, 0.083, 0.054)","Pass
+(0.422, 0.166, 0.082)","Pass
+(0.644, 0.181, 0.113)","Pass
+(0.373, 0.131, 0.066)","Pass
+(0.554, 0.166, 0.079)","Pass
+(0.253, 0.097, 0.046)","Pass
+(0.472, 0.124, 0.065)","Pass
+(0.375, 0.092, 0.049)","Pass
+(0.338, 0.105, 0.055)","Pass
+(0.378, 0.081, 0.059)","Pass
+(0.435, 0.116, 0.064)","2 Spikes
+(1.857, 0.240, 0.257)","Pass
+(0.463, 0.193, 0.100)","Pass
+(0.417, 0.128, 0.070)","Pass
+(0.346, 0.166, 0.072)"
+,fMRIprep func,loc_selfref_run1,,Collected during nf1,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,loc_selfref_run2,,Collected during nf1,,,,,,,,,,,,,,,,,,,,,,
+nf1,fMRIprep func,nf_run1,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run2,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run3,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run4,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run5,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_rest_run1,"Pass
+(0.706, 0.164, 0.094)","Pass
+(0.519, 0.218, 0.102)","Pass
+(0.406, 0.122, 0.079)","Pass
+(0.805, 0.271, 0.131)",,"Pass
+(0.408, 0.106, 0.056)","Pass
+(0.312, 0.102, 0.057)","Pass
+(0.401, 0.160, 0.075)","One spike
+(1.053, 0.120, 0.113)","Pass
+(0.324, 0.111, 0.061)","Pass
+(0.546, 0.161, 0.077)","Pass
+(0.390, 0.158, 0.070)","Pass
+(0.307, 0.126, 0.064)","Pass
+(0.569, 0.120, 0.064)","Pass
+(0.540, 0.093, 0.069)","Pass
+(0.569, 0.135, 0.100)","Pass
+(0.283, 0.120, 0.059)","Pass
+(0.850, 0.097, 0.086)","Pass
+(0.325, 0.113, 0.060)","Pass
+(0.493, 0.109, 0.068)","4 Spikes
+(6.113, 0.270, 0.547)","Pass
+(0.808, 0.179, 0.101)","Pass
+(0.274, 0.087, 0.041)","Pass
+(0.328, 0.137, 0.068)"
+,fMRIprep func,nf_rest_run2,"Pass
+(0.563, 0.153, 0.091)","Coregistration?
+(1.108, 0.217, 0.127)","Pass
+(0.454, 0.151, 0.091)","Pass
+(0.560, 0.248, 0.140)",,"Pass
+(0.936, 0.113, 0.097)","Pass
+(0.265, 0.080, 0.043)","Pass
+(1.525, 0.195, 0.140)","Pass
+(1.298, 0.241, 0.200)","Pass
+(0.526, 0.116, 0.066)","High Motion Spikes
+(2.110, 0.320, 0.250)","Pass
+(0.864, 0.159, 0.098)","Pass
+(0.473, 0.136, 0.079)","Pass
+(0.541, 0.113, 0.058)","Pass
+(0.694, 0.098, 0.071)","2 Spikes
+(3.356, 0.275, 0.493)","Pass
+(0.462, 0.097, 0.072)","One spike
+(1.020, 0.143, 0.100)","Pass
+(0.673, 0.117, 0.089)","Pass
+(0.739, 0.114, 0.077)","Several Spikes
+(3.151, 0.259, 0.400)","Pass
+(0.532, 0.199, 0.091)","Pass
+(0.264, 0.102, 0.047)","Pass
+(0.394, 0.184, 0.093)"
+,fMRIprep func,nf_rest_run3,"Some spikes
+(2.073, 0.295, 0.323)","Coregistration?
+(0.536, 0.164, 0.086)","Pass
+(0.326, 0.145, 0.071)","Pass
+(0.906, 0.256, 0.126)",,"Pass
+(0.497, 0.160, 0.072)","1 Spike
+(2.670, 0.108, 0.230)","High Motion Spike
+(6.897, 0.468, 0.695)","Coreg?
+One spike
+(1.290, 0.168, 0.126)","Pass
+(0.348, 0.114, 0.067)","Pass
+(0.419, 0.187, 0.080)","Pass
+(0.423, 0.122, 0.075)","High Motion Spikes
+(6.898, 0.384, 0.638)","Pass
+(0.479, 0.121, 0.071)","Pass
+(0.236, 0.080, 0.039)","1 Spike
+(2.812, 0.163, 0.218)","Pass
+(0.377, 0.113, 0.075)","3 Spikes
+(1.046, 0.137, 0.136)","3 Spikes
+(1.177, 0.125, 0.149)",Not Collected,"3 Spikes
+(4.605, 0.217, 0.399)","Pass
+(0.941, 0.177, 0.113)","Pass
+(0.544, 0.100, 0.070)","Pass
+(0.319, 0.147, 0.074)"
+,fMRIprep func,nf_rest_run4,"Very High Motion
+(10.453, 0.772, 1.271)","Pass
+(0.997, 0.167, 0.099)","Coregistration?
+(0.419, 0.173, 0.089)","Pass
+(0.588, 0.252, 0.133)",,"Pass
+(0.524, 0.114, 0.074)","2 Spikes
+(2.018, 0.130, 0.168)","High motion
+(6.160, 0.501, 0.761)","Pass
+(0.906, 0.155, 0.109)","Two spikes
+(2.901, 0.122, 0.228)","Pass
+(0.793, 0.199, 0.132)","Pass
+(0.396, 0.167, 0.083)","High Motion Spikes
+(8.485, 0.565, 0.916)","Pass
+(0.832, 0.110, 0.080)","Pass
+(0.531, 0.072, 0.052)","Pass
+(0.828, 0.129, 0.081)","Pass
+(0.634, 0.117, 0.096)","Pass
+(0.531, 0.118, 0.080)","1 Spike
+(2.494, 0.141, 0.213)",Not Collected,"Several Spikes
+(1.581, 0.191, 0.232)","Pass
+(0.484, 0.177, 0.098)","1 Spike
+(1.033, 0.110, 0.088)","Pass
+(0.376, 0.175, 0.086)"
+,fMRIprep func,nf_selfref_run1,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_selfref_run2,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_transferpost_run1,,,,,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_transferpre_run1,,,,,,,,,,,,,,,,,,,,,,,,
+nf2,fMRIprep func,nf_run1,Not Collected,,,Not Collected,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run2,Not Collected,,,Not Collected,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run3,Not Collected,,,Not Collected,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run4,Not Collected,,,Not Collected,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_run5,Not Collected,,,Not Collected,,,,,,,,,,,,,,,,,,,,
+,fMRIprep func,nf_rest_run1,"Pass
+(0.897, 0.275, 0.133)","Pass
+(0.545, 0.208, 0.096)","Pass
+(0.302, 0.125, 0.054)",Not Collected,,"Pass
+(0.465, 0.144, 0.075)","Pass
+(0.315, 0.087, 0.049)",Not Collected,,"One spike
+(1.779, 0.090, 0.139)","Pass
+(0.429, 0.169, 0.074)",Not Collected,Not Collected,"Pass
+(0.613, 0.147, 0.072)",Not Collected,"Pass
+(0.359, 0.107, 0.057)","Pass
+(0.478, 0.183, 0.087)","Pass
+(0.980, 0.125, 0.097)","Pass
+(0.304, 0.085, 0.046)",Not Collected,"Pass
+(0.863, 0.183, 0.092)",Not Collected,Not Collected,Not Collected
+,fMRIprep func,nf_rest_run2,"High Motion
+(0.833, 0.311, 0.161)","Pass
+(0.453, 0.177, 0.076)","Pass
+(0.371, 0.148, 0.068)",Not Collected,,"Pass
+(0.838, 0.145, 0.094)","Pass
+(0.558, 0.099, 0.068)",Not Collected,,"Pass
+(0.432, 0.083, 0.047)","Coregistration?
+(0.582, 0.190, 0.086)",Not Collected,Not Collected,"One spike
+(1.045, 0.153, 0.097)",Not Collected,"Pass
+(0.320, 0.106, 0.054)","Pass
+(0.465, 0.133, 0.083)","3 Spikes
+(1.397, 0.165, 0.151)","Pass
+(0.394, 0.089, 0.049)",Not Collected,"Pass
+(0.709, 0.201, 0.134)",Not Collected,Not Collected,Not Collected
+,fMRIprep func,nf_rest_run3,Not Collected,"Coregistration?
+(0.776, 0.223, 0.111)","Pass
+(0.430, 0.123, 0.063)",Not Collected,,"Pass
+(0.383, 0.167, 0.081)","Pass
+(0.606, 0.110, 0.091)",Not Collected,,"Pass
+(0.775, 0.098, 0.078)","Coregistration?
+(0.722, 0.193, 0.102)",Not Collected,Not Collected,"4 spikes
+(2.308, 0.222, 0.260)",Not Collected,"Pass
+(0.267, 0.109, 0.047)","Pass
+(0.460, 0.134, 0.069)","Pass
+(0.316, 0.108, 0.061)","1 Spike
+(1.398, 0.098, 0.105)",Not Collected,"1 Spike
+(2.663, 0.194, 0.274)",Not Collected,Not Collected,Not Collected
+,fMRIprep func,nf_rest_run4,Not Collected,"Coregistration?
+(0.542, 0.240, 0.110)","Pass
+(0.390, 0.141, 0.065)",Not Collected,,"Pass
+(0.483, 0.121, 0.069)","
+Pass
+(0.629, 0.138, 0.095)",Not Collected,,"Pass
+(0.441, 0.110, 0.079)","Coregistration?
+One spike
+(1.995, 0.256, 0.205)",Not Collected,Not Collected,"2 spikes
+(2.025, 0.230, 0.227)",Not Collected,"Pass
+(0.593, 0.159, 0.093)","Pass
+(0.398, 0.161, 0.080)","1 Spike
+(1.024, 0.146, 0.129)","Pass
+(0.261, 0.076, 0.038)",Not Collected,"Several Spikes
+(1.570, 0.154, 0.221)",Not Collected,Not Collected,Not Collected
+,fMRIprep func,nf_selfref_run1,,Not Collected,,Not Collected,,,,Not Collected,Not Collected,,,Not Collected,,Not Collected,Not Collected,,,,,Not Collected,Not Collected,,,
+,fMRIprep func,nf_selfref_run2,,Not Collected,,Not Collected,,,,Not Collected,Not Collected,,,Not Collected,,Not Collected,Not Collected,,,,,Not Collected,Not Collected,,,
+,fMRIprep func,nf_transferpost_run1,Not Collected,,,Not Collected,,,,Not Collected,Not Collected,,,Not Collected,,,Not Collected,,,,,Not Collected,Not Collected,,,
+,fMRIprep func,nf_transferpre_run1,Not Collected,,,Not Collected,,,,Not Collected,Not Collected,,,Not Collected,,,Not Collected,,,,,Not Collected,Not Collected,,,

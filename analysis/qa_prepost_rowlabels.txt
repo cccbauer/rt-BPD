@@ -1,0 +1,41 @@
+1 | Motion reported as (Max, Mean, SD) | None | None
+2 | Pass | None | None
+3 | Unsure/Not motion related | None | None
+5 | High Motion (mean >0.2) | None | None
+6 | Very High Motion Throughout | None | None
+7 | None | None | Participant
+8 | None | T1 | T1_visualQA
+9 | None | Free Surfer | FS_visualQA
+10 | None | fMRIprep T1w | Mask
+11 | None | fMRIprep T1w | Normalization
+12 | Localizer | fMRIprep func | loc_rest_run1
+13 | None | fMRIprep func | loc_rest_run2
+14 | None | fMRIprep func | loc_selfref_run1
+15 | None | fMRIprep func | loc_selfref_run2
+16 | nf1 | fMRIprep func | nf_run1
+17 | None | fMRIprep func | nf_run2
+18 | None | fMRIprep func | nf_run3
+19 | None | fMRIprep func | nf_run4
+20 | None | fMRIprep func | nf_run5
+21 | None | fMRIprep func | nf_rest_run1
+22 | None | fMRIprep func | nf_rest_run2
+23 | None | fMRIprep func | nf_rest_run3
+24 | None | fMRIprep func | nf_rest_run4
+25 | None | fMRIprep func | nf_selfref_run1
+26 | None | fMRIprep func | nf_selfref_run2
+27 | None | fMRIprep func | nf_transferpost_run1
+28 | None | fMRIprep func | nf_transferpre_run1
+29 | nf2 | fMRIprep func | nf_run1
+30 | None | fMRIprep func | nf_run2
+31 | None | fMRIprep func | nf_run3
+32 | None | fMRIprep func | nf_run4
+33 | None | fMRIprep func | nf_run5
+34 | None | fMRIprep func | nf_rest_run1
+35 | None | fMRIprep func | nf_rest_run2
+36 | None | fMRIprep func | nf_rest_run3
+37 | None | fMRIprep func | nf_rest_run4
+38 | None | fMRIprep func | nf_selfref_run1
+39 | None | fMRIprep func | nf_selfref_run2
+40 | None | fMRIprep func | nf_transferpost_run1
+41 | None | fMRIprep func | nf_transferpre_run1
+42 | None | Notes | None

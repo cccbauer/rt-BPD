@@ -16,3 +16,8 @@ murfi-rt-PyProject/subjects/*/
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# PowerPoint lock files
+~$*.pptx
+~$*.docx
+~$*.xlsx

@@ -130,6 +130,14 @@ add_body(s, [
 ], width=Inches(11.8), size=18)
 add_footer(s, "analysis/trimodal_17  •  n=17 complete trimodal cohort (clinical + fMRI + EEG)")
 
+# ---------- Slide 2b: Inclusion / exclusion flowchart ----------
+s = add_slide()
+add_title(s, "Cohort selection: 46 enrolled -> 17 trimodal")
+img = RESULTS / "inclusion_exclusion_flowchart.png"
+if img.exists():
+    add_image(s, img, Inches(4.05), Inches(0.95), height=Inches(6.35))
+add_footer(s, "analysis/master_prepost_availability.csv  •  scripts/plot_inclusion_flowchart.py  •  rtbpd013 excluded per trimodal_17/README.md (nf2 fMRI runs 01-03 missing)")
+
 # ---------- Slide 3: Clinical benefit ----------
 s = add_slide()
 add_title(s, "Clinical benefit: Baseline → Post-treatment")
