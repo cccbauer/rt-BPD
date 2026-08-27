@@ -53,7 +53,11 @@ RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 CONDS = ["rest_nf1_pre", "rest_nf1_post", "rest_nf2_pre", "rest_nf2_post"]
 LABELS = ["nf1 pre", "nf1 post", "nf2 pre", "nf2 post"]
-ROIS = ["frontal", "central", "parietal", "occipital"]
+# frontal/central/parietal excluded: all 3 FDR-significant ROIs are now
+# built by plot_aperiodic_central_slope.py (real spectrum + fitted slope
+# line per condition + topomaps, not an exponent-value line plot) --
+# don't overwrite them here. Only occipital (n.s.) still uses this script.
+ROIS = ["occipital"]
 
 GRAY = "#898781"
 HOT = "#d97b29"  # aperiodic exponent increases -> hot color for the group-mean trend

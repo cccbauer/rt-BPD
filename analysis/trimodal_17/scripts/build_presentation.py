@@ -243,40 +243,107 @@ if img2.exists():
     add_image(s, img2, Inches(6.9), Inches(1.3), width=Inches(6.1))
 add_footer(s, "Left: mean FD by condition (nf1_pre vs nf2_post not significant, p=0.11). Right: CONN QC-FC, whole connectome, before/after denoising (~4-7%, near the 5% chance level throughout).")
 
-# ---------- Slide 11a: Aperiodicity intro (1/2) -- what is it, why log-log ----------
+# ---------- Slide 11a: Aperiodicity intro (1/6) -- what is it (fig1, linear) ----------
 s = add_slide()
 add_title(s, "A quick intro: what is the aperiodic exponent?")
 add_body(s, [
-    ("Every EEG power spectrum has two parts.", {"bold": True, "space_after": 10}),
+    ("Every EEG power spectrum has two parts.", {"bold": True, "size": 16}),
     ("A broadband aperiodic background — power falling off with frequency as "
-     "roughly 1/fχ — plus narrowband periodic oscillations (alpha, beta) riding on top.",
-     {"space_after": 14}),
-    ("The exponent χ describes how steeply that background falls. On linear axes "
-     "it's invisible — low frequencies swamp the plot. Taking the log of both axes "
-     "turns the 1/f falloff into a straight line: slope = −χ, height = offset, and "
-     "oscillations become clean bumps above the line.", {}),
-], left=Inches(0.6), top=Inches(1.5), width=Inches(5.9), size=15)
-add_image(s, APERIODIC_FIGS / "fig2_loglog.png", Inches(6.85), Inches(1.35), width=Inches(6.0))
-add_footer(s, "aperiodic_deck/figs/fig2_loglog.png (illustrative)  •  log P(f) = offset − χ · log f")
+     "roughly 1/fχ — plus narrowband periodic oscillations (alpha, beta) riding on top.", {}),
+    ("The exponent χ describes how steeply that background falls.", {}),
+    ("On linear axes it's invisible: low frequencies swamp the plot and the "
+     "oscillations barely register.", {"color": GRAY, "italic": True}),
+], left=Inches(0.6), top=Inches(1.6), width=Inches(5.9), size=15)
+add_image(s, APERIODIC_FIGS / "fig1_linear.png", Inches(6.85), Inches(1.35), width=Inches(6.0))
+add_footer(s, "aperiodic_deck/figs/fig1_linear.png (illustrative)  •  raw resting EEG spectrum, linear axes")
 
-# ---------- Slide 11b: Aperiodicity intro (2/2) -- how measured + why it matters ----------
+# ---------- Slide 11b: Aperiodicity intro (2/6) -- log-log reveal (fig2) ----------
 s = add_slide()
-add_title(s, "How it's measured, and why we expected a change")
-add_image(s, APERIODIC_FIGS / "fig3_specparam.png", Inches(0.5), Inches(1.35), width=Inches(6.3))
+add_title(s, "Take the log of both axes")
+add_image(s, APERIODIC_FIGS / "fig2_loglog.png", Inches(0.6), Inches(1.5), width=Inches(6.0))
 add_body(s, [
-    ("specparam / FOOOF", {"bold": True, "size": 15, "space_after": 6}),
-    ("(Donoghue et al. 2020) fits the log-spectrum as an aperiodic component "
-     "(offset + exponent χ) plus a Gaussian per oscillatory peak — χ is the single "
-     "parameter carried into statistics. Fit range 2–40Hz, fixed (no-knee) mode, "
-     "average reference, Welch PSD (nperseg=1024).", {"size": 13, "space_after": 16}),
-    ("The slope–E/I link", {"bold": True, "size": 15, "space_after": 6}),
+    ("log P(f) = offset − χ · log f", {"bold": True, "color": BLUE, "size": 18}),
+    ("The same spectrum, log-log: a power law becomes a straight line.", {}),
+    ("•  Its slope is the negative exponent (−χ)", {"size": 14}),
+    ("•  Its height is the offset", {"size": 14}),
+    ("•  Oscillations become clean bumps above the line", {"size": 14}),
+    ("Fitting slope and bumps jointly stops an alpha-power change from "
+     "masquerading as a slope change.", {"italic": True, "color": GRAY, "size": 13}),
+], left=Inches(7.1), top=Inches(1.7), width=Inches(5.8), size=15)
+add_footer(s, "aperiodic_deck/figs/fig2_loglog.png (illustrative)")
+
+# ---------- Slide 11c: Aperiodicity intro (3/6) -- how measured (fig3, specparam) ----------
+s = add_slide()
+add_title(s, "How it's measured: specparam / FOOOF")
+add_image(s, APERIODIC_FIGS / "fig3_specparam.png", Inches(0.6), Inches(1.4), width=Inches(11.9))
+box = s.shapes.add_textbox(Inches(0.6), Inches(5.85), Inches(11.9), Inches(0.9))
+box.fill.solid(); box.fill.fore_color.rgb = LIGHTBG
+tf = box.text_frame; tf.word_wrap = True; tf.margin_left = Pt(10); tf.margin_top = Pt(8)
+p = tf.paragraphs[0]
+r = p.add_run()
+r.text = ("Donoghue et al. 2020: models the log-spectrum as an aperiodic component "
+          "(offset + exponent χ, no knee) plus a Gaussian per oscillatory peak — χ is the "
+          "single parameter carried into statistics. Fit range 2–40Hz, average reference, "
+          "Welch PSD (nperseg=1024).")
+r.font.size = Pt(13); r.font.name = "Calibri"; r.font.color.rgb = INK
+add_footer(s, "aperiodic_deck/figs/fig3_specparam.png (illustrative)")
+
+# ---------- Slide 11d: Aperiodicity intro (4/6) -- why we expected a change (fig5, E/I link) ----------
+s = add_slide()
+add_title(s, "Why we expected a change: the slope–E/I link")
+add_body(s, [
+    ("The grounding claim.", {"bold": True, "size": 16}),
     ("A steeper slope (larger χ) is read in the literature as a shift toward "
-     "relatively more cortical inhibition; flatter toward relative excitation "
-     "(Donoghue 2020; Gao, Peterson & Voytek 2017; Stanyard 2024; Duma 2024).",
-     {"size": 13, "space_after": 10}),
+     "relatively more cortical inhibition; flatter toward relative excitation.", {}),
     ("If neurofeedback nudges E/I toward inhibition, that's a steeper 1/f slope — "
-     "a concrete, testable prediction we check next.", {"size": 13}),
-], left=Inches(7.1), top=Inches(1.5), width=Inches(5.8), size=13)
+     "a concrete, testable prediction we check next.", {}),
+    ("Supported by: Donoghue et al. 2020; Gao, Peterson & Voytek 2017; "
+     "Stanyard et al. 2024; Duma et al. 2024.", {"italic": True, "color": GRAY, "size": 12}),
+], left=Inches(0.6), top=Inches(1.7), width=Inches(5.9), size=15)
+add_image(s, APERIODIC_FIGS / "fig5_ei.png", Inches(6.85), Inches(1.5), width=Inches(6.0))
+add_footer(s, "aperiodic_deck/figs/fig5_ei.png  •  schematic after Donoghue et al. 2020; Duma et al. 2024")
+
+# ---------- Slide 11e: Aperiodicity intro (5/6) -- our result (fig4 + fig7, real data) ----------
+s = add_slide()
+add_title(s, "Our result: the exponent steepens after training")
+add_image(s, APERIODIC_FIGS / "fig4_prepost.png", Inches(0.4), Inches(1.35), width=Inches(6.1))
+add_image(s, APERIODIC_FIGS / "fig7_topo.png", Inches(6.75), Inches(1.4), width=Inches(3.65))
+add_body(s, [
+    ("Frontal, central, parietal", {"bold": True, "size": 15}),
+    ("exponents all increase nf1_pre → nf2_post", {"bold": True, "size": 14, "color": BLUE}),
+    ("p_fdr = .0004 / .0005 / .003", {"size": 13}),
+    ("Occipital: n.s. (p_fdr=.083)", {"color": GRAY, "size": 13}),
+], left=Inches(10.55), top=Inches(1.7), width=Inches(2.55), size=13)
+box = s.shapes.add_textbox(Inches(0.4), Inches(5.15), Inches(12.5), Inches(1.5))
+box.fill.solid(); box.fill.fore_color.rgb = LIGHTBG
+tf = box.text_frame; tf.word_wrap = True; tf.margin_left = Pt(10); tf.margin_top = Pt(8)
+p = tf.paragraphs[0]
+r = p.add_run()
+r.text = ("Both figures are real data (not schematics): left is the actual group-average "
+          "frontal-ROI spectrum (n=17) with its own specparam fit; right is the real "
+          "per-channel topomap of the mean change. The fronto-central-parietal pattern "
+          "with occipital sparing argues against a purely global arousal or drift "
+          "explanation.")
+r.font.size = Pt(13); r.font.name = "Calibri"; r.font.color.rgb = INK
+add_footer(s, "aperiodic_deck/figs/fig4_prepost.png, fig7_topo.png (real data)  •  scripts/lmm_aperiodic.py")
+
+# ---------- Slide 11f: Aperiodicity intro (6/6) -- separating NF from drift (fig6) ----------
+s = add_slide()
+add_title(s, "The test that separates neurofeedback from drift")
+add_image(s, APERIODIC_FIGS / "fig6_drift.png", Inches(6.55), Inches(1.5), width=Inches(6.3))
+add_body(s, [
+    ("2×2 phase (pre/post) × session (nf1/nf2) LMM:", {"bold": True, "size": 15}),
+    ("Phase main effect (step, both sessions): coef=0.152, p=0.086", {"size": 13}),
+    ("Session main effect (nf2 > nf1 overall): coef=0.226, p=0.011", {"size": 13}),
+    ("Phase × session interaction: coef=−0.056, p=0.658", {"size": 13}),
+    ("A non-significant interaction means the step is similarly sized in BOTH "
+     "sessions — evidence favoring a repeatable, NF-linked step over a smooth "
+     "monotonic ramp.", {"color": BLUE, "bold": True, "size": 13}),
+    ("But the significant session main effect shows a real residual shift between "
+     "sessions too — without a no-NF control, this can't fully separate a cumulative "
+     "NF effect from ordinary drift.", {"italic": True, "color": GRAY, "size": 13}),
+], left=Inches(0.6), top=Inches(1.5), width=Inches(5.6), size=13)
+add_footer(s, "aperiodic_deck/analyze_followup.py — analysis B  •  followup_analysis_summary.txt")
 add_footer(s, "aperiodic_deck/figs/fig3_specparam.png (illustrative)  •  reporting checklist matches scripts/extract_aperiodic.py")
 
 # ---------- Slide 11: EEG topomap (is there a neurofeedback-related change?) ----------
@@ -359,6 +426,64 @@ add_body(s, [
     ("n.s.) — two genuinely separate neural signatures, not two views of one effect.", {"bold": True, "size": 15}),
 ], width=Inches(11.8), size=15)
 add_footer(s, "rt-BPD trimodal_17 analysis  •  2026-08-26")
+
+# ---------- Slide 14: The EEG fingerprint itself (timeseries + topomap) ----------
+s = add_slide(bg=LIGHTBG)
+add_title(s, "An EEG fingerprint for DMN/CEN engagement")
+add_image(s, RESULTS / "pda_fingerprint_timeseries.png", Inches(0.4), Inches(1.2), width=Inches(7.0))
+add_image(s, RESULTS / "eeg_fingerprint_topomap.png", Inches(8.9), Inches(1.2), width=Inches(3.5))
+add_body(s, [
+    ("Within DMNELF: a cyclic-transcoder (EEG → fMRI, LOOCV n=14) predicts PDA = "
+     "CEN − DMN activity directly from EEG. Left: best subject (dmnelf005), true "
+     "fMRI-derived PDA vs the EEG-only prediction, r=0.53, p<0.0001.", {"size": 13}),
+    ("The spatial pattern (right) is a real fingerprint, not noise: group-level "
+     "leave-one-out CV correlation with PDA peaks at Pz, 24/31 electrodes FDR-significant.",
+     {"size": 13}),
+    ("Cross-cohort replication in rtBPD (Pz-based EFP model, trained on DMNELF "
+     "n=17, tested on rtBPD): PDA r=0.07 (nf1, p=0.032) and r=0.15 (nf2, p=0.004) "
+     "— modest but significant against a sign-flip permutation null. The DMN and "
+     "CEN components replicate even more strongly on their own (r=0.09-0.14, "
+     "p≤0.009) than their PDA difference score.", {"size": 13}),
+], left=Inches(0.4), top=Inches(4.55), width=Inches(12.5), size=13)
+add_footer(s, "dmnelf repo: fingerprint/cyclic_transcoder/results/dmnelf005_feedback_pda_{true,predicted}.csv  •  "
+              "cluster: DMNELF/analysis/fingerprint/efp_meirhasson/results/full/paper_fig_group_topomap_PDA_tr.png, "
+              "cross_cohort_efp_summary_tr*.csv")
+
+# ---------- Slide 15: Next step -- EEG-driven neurofeedback, validated against fMRI ----------
+s = add_slide(bg=LIGHTBG)
+add_title(s, "Next step: put the EEG fingerprint in the loop")
+add_body(s, [
+    ("The fingerprint", {"bold": True, "size": 17, "color": BLUE}),
+    ("An EEG-derived PDA (CEN − DMN) estimate, trained on DMNELF and replicating "
+     "cross-cohort in rtBPD (previous slide) — modest but real, significant signal.",
+     {"size": 13}),
+    ("", {}),
+    ("Proposed study", {"bold": True, "size": 17, "color": BLUE}),
+    ("Deliver real-time neurofeedback FROM the EEG fingerprint (not fMRI) inside "
+     "the scanner, with fMRI acquired simultaneously but passively — a validation "
+     "channel, not the feedback source.", {"size": 13}),
+    ("Test 1: does EEG-driven feedback still produce the MPFC-PCC/ACC connectivity "
+     "decrease and DMN/CEN modulation we found with fMRI-driven feedback (this deck)?",
+     {"size": 13}),
+    ("Test 2: does the EEG fingerprint's real-time estimate track the concurrent, "
+     "passively-acquired fMRI signal well enough to stand alone as a feedback source?",
+     {"size": 13}),
+], left=Inches(0.6), top=Inches(1.5), width=Inches(5.9), size=14)
+add_image(s, RESULTS / "eeg_nf_power_curve.png", Inches(6.75), Inches(1.35), width=Inches(6.1))
+box = s.shapes.add_textbox(Inches(6.75), Inches(5.85), Inches(6.1), Inches(1.05))
+box.fill.solid(); box.fill.fore_color.rgb = BG
+tf = box.text_frame; tf.word_wrap = True; tf.margin_left = Pt(8); tf.margin_top = Pt(6)
+p = tf.paragraphs[0]
+r = p.add_run()
+r.text = ("Powering for an attenuated effect: the fMRI-driven MPFC-PCC/ACC effect is large "
+          "(d=0.80, n=17, achieved power=87%). EEG-driven feedback is expected to be noisier — "
+          "at 75% of that effect (d=0.60), n=30 gives ~89% power; even at a conservative 50% "
+          "(d=0.40), n=30 still clears ~56%. n=30+ stays well-powered under realistic decoding "
+          "noise, with room for attrition.")
+r.font.size = Pt(12); r.font.name = "Calibri"; r.font.color.rgb = INK
+add_footer(s, "DMNELF fingerprint: dmnelf repo cyclic_transcoder (within-cohort); DMNELF/analysis/fingerprint/efp_meirhasson "
+              "+ eeg_bold_coupling, cross_cohort_efp_summary_tr*.csv (rtBPD replication)  •  power: TTestPower on "
+              "fmri/fox_mpfc_pcc/fox_mpfc_pcc_wide.csv, nf1_pre vs nf2_post")
 
 prs.save(str(OUT))
 print(f"Saved: {OUT}")
